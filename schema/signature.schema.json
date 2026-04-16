@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hereforever.example.invalid/schema/signature.schema.json",
+  "title": "HereForEver Signature",
+  "description": "A single signature over an archive object. v1.0 registers `alg = ed25519`. ADR-0005 governs PQ algorithm registration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "alg", "key_id", "sig", "signed_at"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "alg": {
+      "type": "string",
+      "description": "Algorithm identifier. Registered v1.0 values: `ed25519`. Unknown values MUST be tolerated by readers per SPEC.md §7.3."
+    },
+    "key_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hex-encoded SHA-256 fingerprint of the public key."
+    },
+    "sig": {
+      "type": "string",
+      "description": "Base64-encoded raw signature bytes."
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": { "type": "object" }
+  }
+}

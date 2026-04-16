@@ -1,0 +1,94 @@
+# Archive-spec CI
+#
+# Phase 1 scope (this commit): syntactic checks only. Eval implementations
+# land alongside `tools/` and `adapters/` in follow-up commits.
+#
+# Once `tools/verify-archive`, `tools/rehydrate-corpus`, and the adapters
+# exist, this workflow gates merges on the three §10.3 evals plus the
+# open-weights liveness eval (ADR-0010).
+
+name: archive-spec ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-schemas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: pip install "jsonschema[format]>=4.21,<5"
+      - name: Validate every JSON Schema parses + self-references
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          import jsonschema
+          schema_dir = pathlib.Path("schema")
+          errors = []
+          for p in sorted(schema_dir.glob("*.schema.json")):
+              try:
+                  schema = json.loads(p.read_text())
+                  jsonschema.Draft202012Validator.check_schema(schema)
+                  print(f"ok: {p}")
+              except Exception as exc:
+                  errors.append(f"{p}: {exc}")
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+  provenance-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify every synthetic asset has a PROVENANCE.md entry
+        run: |
+          set -euo pipefail
+          ROOT="examples/synthetic-subject"
+          PROV="$ROOT/PROVENANCE.md"
+          # Phase 1: PROVENANCE.md exists, has the asset table, and every
+          # file under the synthetic subject (excluding PROVENANCE.md,
+          # README.md, manifest.json, .gitkeep) appears in the table.
+          test -f "$PROV"
+          missing=0
+          while IFS= read -r f; do
+            base=$(basename "$f")
+            case "$base" in
+              PROVENANCE.md|README.md|manifest.json|.gitkeep) continue ;;
+            esac
+            if ! grep -qF "$f" "$PROV"; then
+              echo "MISSING PROVENANCE entry for: $f"
+              missing=$((missing+1))
+            fi
+          done < <(find "$ROOT" -type f)
+          if [ "$missing" -gt 0 ]; then
+            echo "Refusing to merge: $missing synthetic asset(s) without provenance."
+            exit 1
+          fi
+          echo "PROVENANCE parity: ok."
+
+  evals:
+    runs-on: ubuntu-latest
+    # NOTE: scaffold stub. Real eval invocations land with the tool +
+    # adapter implementations. CI failure here is expected until that
+    # follow-up ships, which is why this job is `continue-on-error: true`
+    # in Phase 1 scaffold.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: round-trip eval (placeholder)
+        run: echo "TODO: run evals/round-trip.yaml — must be ≤ 2% drop"
+      - name: provider-swap eval (placeholder)
+        run: echo "TODO: run evals/provider-swap.yaml — must be ≤ 5% delta"
+      - name: cryptoshred dry-run eval (placeholder)
+        run: echo "TODO: run evals/cryptoshred-dry-run.yaml — three triggers"
+      - name: open-weights liveness eval (placeholder)
+        run: echo "TODO: run evals/open-weights-liveness.yaml — ADR-0010"

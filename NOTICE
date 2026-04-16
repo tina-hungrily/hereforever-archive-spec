@@ -1,0 +1,17 @@
+HereForEver Archive Format Specification
+Copyright 2026 HereForEver, Inc.
+
+This product includes the canonical archive-format specification, JSON Schemas,
+reference rebuild tools, reference LLM adapters, and a synthetic-subject example
+archive used for continuous validation.
+
+The synthetic subject in `examples/synthetic-subject/` is deliberately fictional
+and contains no real-person data. Each asset's source and license is recorded in
+`examples/synthetic-subject/PROVENANCE.md`. Every asset MUST be CC0 or otherwise
+public-domain. Any contribution containing a non-CC0 synthetic asset will be
+rejected at review.
+
+This product was developed against internal HereForEver design records authored
+by the HereForEver CTO. References to internal HereForEver issue trackers
+(HER-2, HER-6, HER-9, etc.) appear in this repo for traceability only and do
+not affect the licensing of any file in this repository.

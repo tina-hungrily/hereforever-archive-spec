@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hereforever.example.invalid/schema/response.schema.json",
+  "title": "HereForEver Captured Response",
+  "description": "An atomic captured response. Append-only; redaction creates a new version via supersedes_response_id. See SPEC.md §5.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "subject_id",
+    "session_id",
+    "prompt_id",
+    "audio_object_path",
+    "transcript",
+    "duration_ms",
+    "captured_at",
+    "consent_envelope_id",
+    "supersedes_response_id",
+    "redacted"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": { "type": "string", "format": "uuid" },
+    "subject_id": { "type": "string", "format": "uuid" },
+    "session_id": { "type": "string", "format": "uuid" },
+    "prompt_id": { "type": "string", "minLength": 1 },
+    "audio_object_path": {
+      "type": ["string", "null"],
+      "description": "Path under audio/master/, relative to subject root. Null for text-only responses."
+    },
+    "transcript": {
+      "type": ["string", "null"]
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent_envelope_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "supersedes_response_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "redacted": { "type": "boolean" },
+    "extensions": { "type": "object" }
+  }
+}

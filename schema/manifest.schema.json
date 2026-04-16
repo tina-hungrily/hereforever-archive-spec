@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hereforever.example.invalid/schema/manifest.schema.json",
+  "title": "HereForEver Subject Manifest",
+  "description": "Per-subject manifest; commits the archive contents under a SHA-256 Merkle root. See SPEC.md §6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "subject_id",
+    "created_at",
+    "merkle_root",
+    "merkle_height",
+    "leaves",
+    "persona_ref",
+    "consent_pubkey",
+    "cryptoshred_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "subject_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "merkle_height": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "leaves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "regenerable"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "regenerable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "persona_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consent_pubkey": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hex-encoded raw 32-byte Ed25519 public key. PEM form is the canonical filesystem copy at keys/consent-pubkey.pem."
+    },
+    "cryptoshred_status": {
+      "type": "string",
+      "enum": ["intact", "shredded"]
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Reserved for forward-compatible additions. Readers MUST preserve unknown keys on round-trip."
+    }
+  }
+}

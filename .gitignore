@@ -1,0 +1,22 @@
+# archive-spec/.gitignore
+#
+# This is a small spec repo. Most build/test artifact ignores live with
+# their respective tools or adapters. Top-level ignores below are global.
+
+# Editor/OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python (tools/, adapters/, evals/)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local CI scratch
+.scratch/

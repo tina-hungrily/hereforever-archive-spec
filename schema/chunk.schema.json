@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hereforever.example.invalid/schema/chunk.schema.json",
+  "title": "HereForEver Retrieval Chunk",
+  "description": "A derived retrieval chunk. Fully regenerable from the source response. See SPEC.md §5.3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "subject_id",
+    "response_id",
+    "ordinal",
+    "text",
+    "token_count",
+    "chunker_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": { "type": "string", "format": "uuid" },
+    "subject_id": { "type": "string", "format": "uuid" },
+    "response_id": { "type": "string", "format": "uuid" },
+    "ordinal": { "type": "integer", "minimum": 0 },
+    "text": { "type": "string", "minLength": 1 },
+    "token_count": { "type": "integer", "minimum": 1 },
+    "chunker_version": { "type": "string", "minLength": 1 },
+    "extensions": { "type": "object" }
+  }
+}
