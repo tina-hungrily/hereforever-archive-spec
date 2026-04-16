@@ -17,6 +17,11 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
 postgres = ["psycopg[binary]>=3.1,<4"]
+# Open-weights embedding fallback for adapters/ollama. Kept optional so
+# default installs stay lean (the fallback is only needed when the
+# configured OpenAI-compatible server lacks /v1/embeddings). See
+# adapters/ollama/MODELS.md and ADR-0010.
+adapters-openweights = ["sentence-transformers>=2.7,<5"]
 
 [tool.setuptools]
 # We do not ship this as an installable PyPI package in Phase 1. The

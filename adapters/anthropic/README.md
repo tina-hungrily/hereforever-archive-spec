@@ -2,11 +2,22 @@
 
 Reference adapter targeting the Anthropic API.
 
-**Status:** Phase 1 — implementation pending.
+**Status:** Phase 1 — implemented (HER-11).
 
 Implements `complete / embed / judge` per `adapters/INTERFACE.md`.
-Default model: most-recent Claude family Sonnet/Opus class
-(provider-qualified id pinned in adapter config; never hardcoded).
-Embedding model: documented per release in this adapter's `MODELS.md`.
+Stdlib-only HTTP (no `anthropic`/`requests` dep). Default completion
+model and embedding model are pinned per release in `MODELS.md`;
+adapter code does not hardcode a choice.
 
-Configuration via env: `ANTHROPIC_API_KEY`.
+## Configuration
+
+| Env var               | Purpose                                                  |
+| --------------------- | -------------------------------------------------------- |
+| `ANTHROPIC_API_KEY`   | Required for `complete` / `judge`.                       |
+| `VOYAGE_API_KEY`      | Enables `embed` via Voyage AI. Absent ⇒ `embed` raises   |
+|                       | `NotImplementedError` with cross-adapter-pairing advice. |
+
+## Embedding
+
+Anthropic exposes no native `/v1/embeddings` route. See `MODELS.md`
+for the Voyage-AI-via-partner-key arrangement.

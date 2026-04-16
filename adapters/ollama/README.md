@@ -4,7 +4,7 @@ Reference open-weights adapter targeting any local OpenAI-compatible
 chat-completions endpoint (Ollama, llama.cpp HTTP server, vLLM with
 `--api`, LM Studio, etc.).
 
-**Status:** Phase 1 — implementation pending.
+**Status:** Phase 1 — implemented (HER-11).
 
 This adapter is **required** at v1.0 per ADR-0010. It exists so that a
 steward who inherits a HereForEver archive can still produce *some*
