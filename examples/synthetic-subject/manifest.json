@@ -1,0 +1,83 @@
+{
+  "consent_pubkey": "ba25bf7887f13c953306c75db6d9f4830cfc6869f3d334fa5c44f33c38107662",
+  "created_at": "2026-04-16T00:00:00Z",
+  "cryptoshred_status": "intact",
+  "extensions": {},
+  "leaves": [
+    {
+      "path": "PROVENANCE.md",
+      "regenerable": false,
+      "sha256": "322a6f969f42f00cc6a420892485626afb796cbf397c29c7a7faf99269a9540b"
+    },
+    {
+      "path": "README.md",
+      "regenerable": false,
+      "sha256": "388b7cbbe55122fb4399d0caedaa639be5cad031fab03802d9f4c101d28d1248"
+    },
+    {
+      "path": "build.py",
+      "regenerable": false,
+      "sha256": "7a448fa2a5c4aa5658d117afbd7e256c231d34cef5d93a86ca9babd5962b8c56"
+    },
+    {
+      "path": "consent/envelopes.jsonl",
+      "regenerable": false,
+      "sha256": "c2f96f8f4bb3c35c20fa87244762e41888271b68632ea3bece00640109479dd7"
+    },
+    {
+      "path": "consent/signatures/27d22d83-e4b9-49c3-a62d-1ffe734acdab.sig",
+      "regenerable": false,
+      "sha256": "2ae62ce74ef4269b82e37dd60fe755ab632e7338c0f6010b697861f02a5a40db"
+    },
+    {
+      "path": "consent/signatures/7362d983-33b5-43ac-ac0d-692b859e5f0b.sig",
+      "regenerable": false,
+      "sha256": "47672609b2cb27a386d120867b87697b305b4cbe5e655550b646a11d7a7a6413"
+    },
+    {
+      "path": "consent/signatures/93cf483d-2835-4274-9c3f-36e483116774.sig",
+      "regenerable": false,
+      "sha256": "6c69d8d938c4b8fe7fe94c0c813eb75226cd75c61cae10ff7cd29617ed1e50cb"
+    },
+    {
+      "path": "cryptoshred-log.jsonl",
+      "regenerable": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "embeddings/synthetic--stub-embed-v1.jsonl",
+      "regenerable": true,
+      "sha256": "972be07d360c3a104f6fb3801c94c2097f6aeef483de3fe1c0f32743eec9db3c"
+    },
+    {
+      "path": "keys/README.md",
+      "regenerable": false,
+      "sha256": "b05cfadc9f8c899fcff64d8e8895d78cef3bec121516d1ecdcbdf7bc5b3e29de"
+    },
+    {
+      "path": "keys/consent-privkey.pem",
+      "regenerable": false,
+      "sha256": "648eb936197c95434119134ad720efaa641c81194f5c7291711c1562a17aa829"
+    },
+    {
+      "path": "keys/consent-pubkey.pem",
+      "regenerable": false,
+      "sha256": "26cc09d4ea9de620aa33aa73a4b6e7f9983da44c1cb915869804066f2a821eb8"
+    },
+    {
+      "path": "persona.json",
+      "regenerable": false,
+      "sha256": "3097ac8b95a6d51e75543969342f33a5cc253a27cbda0e052c382003423199bf"
+    },
+    {
+      "path": "transcripts/responses.jsonl",
+      "regenerable": false,
+      "sha256": "8aacb1ea90f60f6e5bee76c086ab387f3cd33914e27edad888633dab0385e232"
+    }
+  ],
+  "merkle_height": 4,
+  "merkle_root": "0fe84d10c97874ea8c7fa66fd56b5c2a7552a604bd1e7336dc2dbe2a450a1554",
+  "persona_ref": "persona.json",
+  "schema_version": "1.0.0",
+  "subject_id": "c02f1bdf-3642-4a98-b838-6d1105c8e207"
+}

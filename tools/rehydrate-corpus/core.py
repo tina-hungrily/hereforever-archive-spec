@@ -49,9 +49,11 @@ EXIT_OBJECT_STORE = 3
 
 DEFAULT_OBJECT_STORE = "local-dir://objects"
 
-# Pinned namespace for deterministic chunk IDs. Do NOT change without
-# bumping chunker_version (currently "sentence-window-v1").
-_CHUNK_NAMESPACE = uuid.UUID("a1b2c3d4-5e6f-4788-9988-aabbccddeeff")
+# Pinned namespace for deterministic chunk IDs. Re-exported from
+# _common.chunker so synthetic-subject builders + rehydrate-corpus +
+# fixtures all converge on the same namespace.
+_CHUNK_NAMESPACE = chunker.CANONICAL_CHUNK_NAMESPACE
+assert isinstance(_CHUNK_NAMESPACE, uuid.UUID)
 
 
 @dataclass

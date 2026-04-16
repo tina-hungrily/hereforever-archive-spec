@@ -17,6 +17,14 @@ from dataclasses import dataclass
 
 CHUNKER_VERSION = "sentence-window-v1"
 
+# Canonical UUIDv5 namespace for deterministic chunk IDs. ANY archive
+# whose embeddings reference chunks by id MUST use this namespace when
+# regenerating chunks downstream — otherwise rehydrate-corpus produces
+# chunk ids that don't match the embeddings' `chunk_id` field and
+# embedding inserts hit FK violations. Keep this in lockstep with
+# CHUNKER_VERSION; bumping the chunker requires a new namespace.
+CANONICAL_CHUNK_NAMESPACE = uuid.UUID("a1b2c3d4-5e6f-4788-9988-aabbccddeeff")
+
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"])")
 
 

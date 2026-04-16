@@ -88,6 +88,70 @@ jobs:
         working-directory: tools
         run: pytest -q
 
+  synthetic-subject-verify:
+    runs-on: ubuntu-latest
+    needs: [validate-schemas, provenance-parity, tools-pytest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools + test deps
+        run: pip install -e "tools/[test]"
+      - name: verify-archive on synthetic-subject (Merkle + consent sigs)
+        run: python tools/verify-archive examples/synthetic-subject
+      - name: synthetic-subject build is byte-deterministic
+        run: python examples/synthetic-subject/build.py --check
+      - name: every Response validates against response.schema.json
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          import jsonschema
+          schema = json.loads(pathlib.Path("schema/response.schema.json").read_text())
+          rows = pathlib.Path("examples/synthetic-subject/transcripts/responses.jsonl").read_text().splitlines()
+          for i, line in enumerate(rows):
+              if not line.strip():
+                  continue
+              jsonschema.Draft202012Validator(schema).validate(json.loads(line))
+          print(f"validated {len(rows)} response(s) against response.schema.json")
+          PY
+      - name: every ConsentEnvelope validates against consent-envelope.schema.json
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import jsonschema
+          from referencing import Registry, Resource
+          from referencing.jsonschema import DRAFT202012
+          base = pathlib.Path("schema").resolve()
+          env_doc = json.loads((base / "consent-envelope.schema.json").read_text())
+          sig_doc = json.loads((base / "signature.schema.json").read_text())
+          env_res = Resource.from_contents(env_doc, default_specification=DRAFT202012)
+          sig_res = Resource.from_contents(sig_doc, default_specification=DRAFT202012)
+          # Register both the absolute $id and the sibling-relative ref the
+          # envelope schema uses ($ref: signature.schema.json).
+          registry = Registry().with_resources([
+              (env_doc["$id"], env_res),
+              (sig_doc["$id"], sig_res),
+              ("signature.schema.json", sig_res),
+          ])
+          validator = jsonschema.Draft202012Validator(env_doc, registry=registry)
+          rows = pathlib.Path("examples/synthetic-subject/consent/envelopes.jsonl").read_text().splitlines()
+          for line in rows:
+              if line.strip():
+                  validator.validate(json.loads(line))
+          print(f"validated {len(rows)} envelope(s) against consent-envelope.schema.json")
+          PY
+      - name: manifest.json validates against manifest.schema.json
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import jsonschema
+          schema = json.loads(pathlib.Path("schema/manifest.schema.json").read_text())
+          manifest = json.loads(pathlib.Path("examples/synthetic-subject/manifest.json").read_text())
+          jsonschema.Draft202012Validator(schema).validate(manifest)
+          print(f"manifest validates: leaves={len(manifest['leaves'])} root={manifest['merkle_root'][:16]}…")
+          PY
+
   evals:
     runs-on: ubuntu-latest
     # NOTE: eval YAML manifests + runner land with HER-13. Until then
