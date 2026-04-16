@@ -1,5 +1,11 @@
 # Archive-spec CI
 #
+# NOTE (HER-14): GitHub Actions does NOT discover this file from the monorepo
+# — only repo-root `.github/workflows/` is scanned. The live discovery point
+# is the wrapper at `.github/workflows/archive-spec.yml`, enforced by
+# `scripts/ci-discovery-lint.py`. This canonical file is preserved so it
+# travels with the spec when the public archive-format repo is split out.
+#
 # Phase 1 scope (this commit): syntactic checks only. Eval implementations
 # land alongside `tools/` and `adapters/` in follow-up commits.
 #
