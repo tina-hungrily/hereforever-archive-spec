@@ -1,0 +1,73 @@
+{
+  "delta": 0.0,
+  "fidelity_suite_sha256": "cad37faf7eb31a9b5fc875d0a5492b455fa61e8abb4561b0984a00d6b53b8d40",
+  "mean_a": 0.051077,
+  "mean_b": 0.051077,
+  "mode": "stub",
+  "name": "provider-swap.stub",
+  "schema_version": "1.0.0",
+  "scores_a": [
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: Tell me about the house you grew up in.",
+      "prompt_id": "fp-childhood-home",
+      "score": 0.102041
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What was your first job?",
+      "prompt_id": "fp-first-job",
+      "score": 0.040816
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What was your daily routine at the lighthouse like?",
+      "prompt_id": "fp-lighthouse-routine",
+      "score": 0.042553
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What do you believe in?",
+      "prompt_id": "fp-values",
+      "score": 0.051282
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: How did you meet your partner?",
+      "prompt_id": "fp-partner",
+      "score": 0.0
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What would you want your grandchildren to know?",
+      "prompt_id": "fp-legacy",
+      "score": 0.069767
+    }
+  ],
+  "scores_b": [
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: Tell me about the house you grew up in.",
+      "prompt_id": "fp-childhood-home",
+      "score": 0.102041
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What was your first job?",
+      "prompt_id": "fp-first-job",
+      "score": 0.040816
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What was your daily routine at the lighthouse like?",
+      "prompt_id": "fp-lighthouse-routine",
+      "score": 0.042553
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What do you believe in?",
+      "prompt_id": "fp-values",
+      "score": 0.051282
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: How did you meet your partner?",
+      "prompt_id": "fp-partner",
+      "score": 0.0
+    },
+    {
+      "candidate_preview": "[stub:stub-complete-v1] echo: What would you want your grandchildren to know?",
+      "prompt_id": "fp-legacy",
+      "score": 0.069767
+    }
+  ]
+}

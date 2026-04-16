@@ -154,18 +154,34 @@ jobs:
 
   evals:
     runs-on: ubuntu-latest
-    # NOTE: eval YAML manifests + runner land with HER-13. Until then
-    # this job is a placeholder; once HER-13 ships, this runs the §10.3
-    # evals plus the open-weights liveness eval (ADR-0010) as merge
-    # gates.
-    continue-on-error: true
+    # SPEC §10.3 + ADR-0010 merge gates. Stub-mode runs by default
+    # (deterministic, no SaaS secrets); the normative-mode release gate
+    # lands in evals-normative.yml separately. See evals/README.md.
+    needs: [validate-schemas, provenance-parity, tools-pytest, synthetic-subject-verify]
+    env:
+      HEREFOREVER_EVAL_MODE: stub
     steps:
       - uses: actions/checkout@v4
-      - name: round-trip eval (placeholder)
-        run: echo "TODO: run evals/round-trip.yaml — must be ≤ 2% drop"
-      - name: provider-swap eval (placeholder)
-        run: echo "TODO: run evals/provider-swap.yaml — must be ≤ 5% delta"
-      - name: cryptoshred dry-run eval (placeholder)
-        run: echo "TODO: run evals/cryptoshred-dry-run.yaml — three triggers"
-      - name: open-weights liveness eval (placeholder)
-        run: echo "TODO: run evals/open-weights-liveness.yaml — ADR-0010"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools + eval deps
+        # `pip install -e tools/[test]` brings cryptography, jsonschema,
+        # pyyaml, and pytest. The eval runner imports tools/_common.* +
+        # adapters/* directly from the repo tree.
+        run: pip install -e "tools/[test]"
+      - name: round-trip eval (≤ 2% drop)
+        run: python evals/runner evals/round-trip.yaml
+      - name: provider-swap eval (≤ 5% delta)
+        run: python evals/runner evals/provider-swap.yaml
+      - name: cryptoshred-dry-run eval (3 triggers)
+        run: python evals/runner evals/cryptoshred-dry-run.yaml
+      - name: open-weights-liveness eval (ADR-0010)
+        run: python evals/runner evals/open-weights-liveness.yaml
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/
+          if-no-files-found: warn

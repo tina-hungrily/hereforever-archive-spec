@@ -1,0 +1,41 @@
+## SPEC §10.3 — round-trip eval.
+##
+## Pass criterion: ≤ 2% drop vs the pre-archive (baseline) mean across the
+## fidelity suite. Baselines are deterministic per (mode, suite-hash) and
+## checked into evals/baselines/.
+##
+## Two-mode contract (see evals/runner/README.md):
+##   - stub mode (CI default, every push): adapters are forced to stub.
+##     Round-trip stub-vs-itself yields a stable score; CI compares to
+##     evals/baselines/round-trip.stub.json.
+##   - normative mode (release-gate workflow only): uses adapters/anthropic
+##     for complete + judge. Requires ANTHROPIC_API_KEY.
+
+schema_version: "1.0.0"
+name: round-trip
+spec_section: "10.3"
+type: drop_vs_baseline
+description: >-
+  Verify the archive, rehydrate it, run twin-chat over the fidelity
+  suite, judge each candidate against the archived reference, and assert
+  the mean score has not dropped more than max_drop versus the
+  checked-in baseline.
+
+artifacts:
+  archive: examples/synthetic-subject
+
+adapter:
+  complete:
+    normative: anthropic
+    ci_default: stub
+  judge:
+    normative: anthropic
+    ci_default: stub
+
+fidelity_suite: evals/fidelity-suite/v1.json
+
+baseline:
+  stub: evals/baselines/round-trip.stub.json
+
+pass_criterion:
+  max_drop: 0.02

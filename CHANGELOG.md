@@ -25,5 +25,10 @@ Initial Phase 1 scaffold of the public archive-format specification.
   `adapters/ollama/`, `adapters/stub/`.
 - Synthetic-subject content (audio, transcripts, photos, consent envelopes,
   embeddings) with full PROVENANCE entries.
-- All three evals green in CI: round-trip ≤2%, provider-swap ≤5%, cryptoshred
-  dry-run on three triggers.
+- Eval YAML manifests + runner; baselines deterministic; CI gate live
+  for `round-trip`, `provider-swap`, `cryptoshred-dry-run`,
+  `open-weights-liveness` (the latter excluded from the ≤ 5%
+  provider-swap bound per ADR-0010).
+- Release-gate (`normative` mode) workflow that runs the §10.3 evals
+  against the spec-named adapters when SaaS API keys / an Ollama
+  endpoint are present.

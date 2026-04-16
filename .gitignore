@@ -21,3 +21,8 @@ __pycache__/
 
 # Local CI scratch
 .scratch/
+
+# Eval runner output drop. Each invocation writes a JSON result file
+# to evals/results/; CI uploads this dir as a workflow artifact.
+evals/results/*
+!evals/results/.gitkeep

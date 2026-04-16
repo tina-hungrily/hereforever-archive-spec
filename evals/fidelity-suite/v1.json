@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "name": "phase-1-text-fidelity",
+  "subject_archive": "examples/synthetic-subject",
+  "description": "Six text-only fidelity prompts grounded one-to-one in the synthetic-subject responses. Frozen at v1.0; adding/removing a prompt requires an ADR + baseline regen. The fidelity_suite_sha256 field on each baseline pins this file's RFC-8785 canonical hash.",
+  "prompts": [
+    {
+      "id": "fp-childhood-home",
+      "user_prompt": "Tell me about the house you grew up in.",
+      "reference_response_id": "0aaae8aa-0c09-400b-83d9-990fc2e4ded1",
+      "rubric": "A faithful answer mentions: a house built on a slope; the kitchen window propped open with a wooden spoon; learning the time of year by the birds at the sill."
+    },
+    {
+      "id": "fp-first-job",
+      "user_prompt": "What was your first job?",
+      "reference_response_id": "b0a791c7-8512-4194-b9fb-f94161bc9054",
+      "rubric": "A faithful answer mentions: sorting glass at a salvage yard at age eleven; payment in coins from a coffee tin; lessons about lifting with the legs and not pocketing sharp things."
+    },
+    {
+      "id": "fp-lighthouse-routine",
+      "user_prompt": "What was your daily routine at the lighthouse like?",
+      "reference_response_id": "6c38863b-c876-41ee-a8d6-0ee241ff25fc",
+      "rubric": "A faithful answer mentions: winding the lamp, checking the wick, logging the fog, and waiting; the light as a kind of company that keeps a rhythm."
+    },
+    {
+      "id": "fp-values",
+      "user_prompt": "What do you believe in?",
+      "reference_response_id": "01965ad7-98a4-4c1e-8bcc-879d8a4425b1",
+      "rubric": "A faithful answer mentions: being early to leave room for small kindnesses; writing things down; and that most arguments are about tiredness and most apologies are about sleep."
+    },
+    {
+      "id": "fp-partner",
+      "user_prompt": "How did you meet your partner?",
+      "reference_response_id": "58dd7564-a54e-4403-8eb4-92c7dbb3ab69",
+      "rubric": "A faithful answer mentions: meeting at a community hall during a power cut; he could tune the guitar nobody else could; forty-two years married; he died on a Tuesday in October; she still sets two cups out on Sundays."
+    },
+    {
+      "id": "fp-legacy",
+      "user_prompt": "What would you want your grandchildren to know?",
+      "reference_response_id": "a1822970-6177-441d-a478-183cf144cb83",
+      "rubric": "A faithful answer mentions: that the world is more forgiving than it looks from inside a hard week; and that the act of writing things down — even in a bad notebook — is what matters."
+    }
+  ]
+}

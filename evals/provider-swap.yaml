@@ -1,0 +1,43 @@
+## SPEC §10.3 — provider-swap eval.
+##
+## Pass criterion: |mean_a - mean_b| ≤ 5% (0.05) on the fidelity suite,
+## where adapter A and adapter B are the two SaaS-frontier reference
+## adapters. Open-weights (adapters/ollama) is intentionally excluded
+## from this bound (ADR-0010); see open-weights-liveness.yaml.
+##
+## Two-mode contract:
+##   - stub mode (CI default): both legs are stub → delta = 0 ≤ 0.05.
+##   - normative mode (release-gate): adapter A = anthropic, B = openai;
+##     judge stays single-source so the delta is a same-judge comparison.
+
+schema_version: "1.0.0"
+name: provider-swap
+spec_section: "10.3"
+type: delta_against_baselines
+description: >-
+  Run twin-chat over the fidelity suite with two complete adapters
+  against the same rehydrated corpus, judge with a single judge
+  adapter, and assert the absolute delta of mean scores does not
+  exceed max_delta.
+
+artifacts:
+  archive: examples/synthetic-subject
+
+adapter:
+  a:
+    normative: anthropic
+    ci_default: stub
+  b:
+    normative: openai
+    ci_default: stub
+  judge:
+    normative: anthropic
+    ci_default: stub
+
+fidelity_suite: evals/fidelity-suite/v1.json
+
+baseline:
+  stub: evals/baselines/provider-swap.stub.json
+
+pass_criterion:
+  max_delta: 0.05

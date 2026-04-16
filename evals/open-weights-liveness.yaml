@@ -1,0 +1,39 @@
+## SPEC §10.3 — open-weights liveness eval (per ADR-0010).
+##
+## Pass criterion: twin-chat against the synthetic subject produces a
+## non-empty response AND verify-archive exits 0. This eval is
+## INTENTIONALLY excluded from the ≤ 5% provider-swap fidelity bound
+## (ADR-0010) — a steward inheriting an archive in a post-frontier
+## world should be able to produce *some* twin from open weights, even
+## if the score against frontier models is much lower.
+##
+## Two-mode contract:
+##   - stub mode (CI default, every push): liveness adapter is stub. The
+##     eval is a structural check (non-empty + manifest verifies).
+##   - normative mode (release-gate workflow): liveness adapter is
+##     adapters/ollama against a reachable Ollama-class HTTP endpoint.
+
+schema_version: "1.0.0"
+name: open-weights-liveness
+spec_section: "10.3"
+type: liveness
+description: >-
+  Run twin-chat once on the synthetic subject with the open-weights
+  adapter and assert the output is non-empty + manifest verifies.
+
+artifacts:
+  archive: examples/synthetic-subject
+
+adapter:
+  liveness:
+    normative: ollama
+    ci_default: stub
+
+# Liveness only runs the first prompt in the suite, but it still pins
+# the suite for reproducibility (the prompt list is part of "what we
+# tested at v1.0").
+fidelity_suite: evals/fidelity-suite/v1.json
+
+pass_criterion:
+  require_nonempty: true
+  require_manifest_verify: true
