@@ -1,7 +1,6 @@
 # tools/verify-archive
 
-**Status:** Phase 1 — implementation pending. CLI contract documented
-here so adapter / eval authors can write against it.
+**Status:** Phase 1 — shipped.
 
 ## Purpose
 

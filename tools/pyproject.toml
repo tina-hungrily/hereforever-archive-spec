@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archive-spec-tools"
+version = "0.1.0"
+description = "HereForEver archive-format Phase 1 tools (verify-archive, rehydrate-corpus, twin-chat, cryptoshred)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=42,<47",
+  "jsonschema[format]>=4.21,<5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+postgres = ["psycopg[binary]>=3.1,<4"]
+
+[tool.setuptools]
+# We do not ship this as an installable PyPI package in Phase 1. The
+# tools are runnable as `python tools/<name>` directory-scripts; the
+# pyproject.toml exists so that anyone who wants to `pip install -e .`
+# for editing can, and so that the dep set is documented in-tree.
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

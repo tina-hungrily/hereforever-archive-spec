@@ -75,12 +75,25 @@ jobs:
           fi
           echo "PROVENANCE parity: ok."
 
+  tools-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools + test deps
+        run: pip install -e "tools/[test]"
+      - name: Run tools/tests
+        working-directory: tools
+        run: pytest -q
+
   evals:
     runs-on: ubuntu-latest
-    # NOTE: scaffold stub. Real eval invocations land with the tool +
-    # adapter implementations. CI failure here is expected until that
-    # follow-up ships, which is why this job is `continue-on-error: true`
-    # in Phase 1 scaffold.
+    # NOTE: eval YAML manifests + runner land with HER-13. Until then
+    # this job is a placeholder; once HER-13 ships, this runs the §10.3
+    # evals plus the open-weights liveness eval (ADR-0010) as merge
+    # gates.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
